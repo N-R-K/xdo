@@ -35,6 +35,8 @@ int main(int argc, char *argv[])
 		action = window_move;
 	} else if (strcmp(argv[1], "resize") == 0) {
 		action = window_resize;
+	} else if (strcmp(argv[1], "reparent") == 0) {
+		action = window_reparent;
 	} else if (strcmp(argv[1], "close") == 0) {
 		action = window_close;
 	} else if (strcmp(argv[1], "kill") == 0) {
@@ -451,6 +453,13 @@ void window_resize(xcb_window_t win)
 }
 
 #undef SETGEOM
+
+void window_reparent(xcb_window_t win)
+{
+	if (cfg.target == 0)
+		err("reparent requires target (-t) argument\n");
+	xcb_reparent_window(dpy, win, cfg.target, 0, 0);
+}
 
 void window_activate(xcb_window_t win)
 {

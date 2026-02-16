@@ -55,6 +55,9 @@ Actions
 *resize*::
   Resize the window.
 
+*reparent*::
+  Reparent the window into the target (see *-t*).
+
 *activate*::
   Activate the window.
 
@@ -111,7 +114,7 @@ When options are provided, the action applies to all the children of the root wi
   The window has the given wm name.
 
 *-t* 'WID'::
-  The target window for the *below* and *above* actions.
+  The target window for the *below*, *above* and *reparent* actions.
 
 *-p* 'PID'::
   The window has the given pid.

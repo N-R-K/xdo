@@ -64,6 +64,7 @@ void window_above(xcb_window_t win);
 void window_below(xcb_window_t win);
 void window_move(xcb_window_t win);
 void window_resize(xcb_window_t win);
+void window_reparent(xcb_window_t win);
 void window_activate(xcb_window_t win);
 void window_id(xcb_window_t win);
 void window_pid(xcb_window_t win);
